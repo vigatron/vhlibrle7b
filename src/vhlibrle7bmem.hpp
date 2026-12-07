@@ -1,7 +1,7 @@
 /* ======================================================================================
  * Library       : vhlibrle7b
  * Description   : C++ library implementing a 7-bit Run-Length Encoding (RLE) algorithm
- * Revision      : 0.1.0
+ * Revision      : 0.2.0
  * Source        : https://github.com/vigatron/vhlibrle7b
  * Disclaimer    : Provided "AS IS", without warranty.
  * License       : MIT
@@ -66,7 +66,7 @@ private:
 /* ========================[  END FILE CONTENT  ]========================
  * Library          : vhlibrle7b
  * File             : src/vhlibrle7bmem.hpp
- * Revision         : 0.1.0
+ * Revision         : 0.2.0
  * Content size     : 1276
  * Date / Time      : 19-09-2026 20:18:21
  * MD5              : 8cef1a1bd597e49a744bc93d68b4a939

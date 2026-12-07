@@ -1,7 +1,7 @@
 /* ======================================================================================
  * Library       : vhlibrle7b
  * Description   : C++ library implementing a 7-bit Run-Length Encoding (RLE) algorithm
- * Revision      : 0.1.0
+ * Revision      : 0.2.0
  * Source        : https://github.com/vigatron/vhlibrle7b
  * Disclaimer    : Provided "AS IS", without warranty.
  * License       : MIT
@@ -17,6 +17,7 @@
 #pragma once
 
 #include "vhlibrle7binc.hpp"
+#include "vhlibrle7berrs.hpp"
 
 //
 class VHRLE7bMemRegion
@@ -85,7 +86,9 @@ public:
      */
     verr setpos(size_t position)
     {
-        if (position < sz)
+        // Position at the end of the region is valid: it allows empty
+        // payloads and empty streams to be processed without a special case.
+        if (position <= sz)
         {
             pos = position;
             return vok;
@@ -134,7 +137,7 @@ private:
 /* ========================[  END FILE CONTENT  ]========================
  * Library          : vhlibrle7b
  * File             : src/vhlibrle7bmreg.hpp
- * Revision         : 0.1.0
+ * Revision         : 0.2.0
  * Content size     : 3024
  * Date / Time      : 19-09-2026 20:18:21
  * MD5              : a3cfba95a039b9b41d0f9cea4f6a8743

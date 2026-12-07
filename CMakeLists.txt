@@ -1,7 +1,14 @@
 cmake_minimum_required(VERSION 3.16)
 
-#
-project(vhlibrle7b VERSION 0.1.0 LANGUAGES CXX)
+# Project with B-Mode, S-Mode and D-Mode support (v0.2.0)
+project(vhlibrle7b VERSION 0.2.0 LANGUAGES CXX)
+
+if(CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
+    set(VHLIBRLE7B_TESTS_DEFAULT ON)
+else()
+    set(VHLIBRLE7B_TESTS_DEFAULT OFF)
+endif()
+option(VHLIBRLE7B_BUILD_TESTS "Build vhlibrle7b tests" ${VHLIBRLE7B_TESTS_DEFAULT})
 
 #
 configure_file(
@@ -31,3 +38,9 @@ target_include_directories(vhlib_rle7b INTERFACE
     ${CMAKE_CURRENT_SOURCE_DIR}/src
     "${CMAKE_CURRENT_BINARY_DIR}/generated"
 )
+
+if(VHLIBRLE7B_BUILD_TESTS)
+    enable_testing()
+    add_subdirectory(tests)
+endif()
+
